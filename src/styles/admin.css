@@ -1,0 +1,70 @@
+/* =====================================================================
+   MESERO VIRTUAL - Estilos del panel del administrador (web / tablet / PC)
+   ===================================================================== */
+body { padding: 0 !important; background: var(--bg); }
+.admin { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+
+.sidebar {
+  background: var(--surface); border-right: 1px solid var(--border);
+  padding: 24px 16px; display: flex; flex-direction: column; gap: 6px;
+  position: sticky; top: 0; height: 100vh;
+}
+.sidebar__brand { color: var(--accent); font-size: 1.05rem; }
+.sidebar__role { color: var(--text-muted); font-size: .8rem; margin-bottom: 18px; }
+.sidebar ul { list-style: none; display: grid; gap: 4px; }
+.sidebar a {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px;
+  border-radius: var(--radius-sm); color: var(--text); text-decoration: none; font-weight: 600; font-size: .92rem;
+}
+.sidebar a:hover { background: var(--surface-2); }
+.sidebar a[aria-current="page"] { background: rgba(232, 135, 90, .15); color: var(--accent); }
+.sidebar__out { margin-top: auto; color: var(--text-muted) !important; }
+
+.admin__main { padding: 28px 32px 48px; display: grid; gap: 24px; align-content: start; max-width: 1200px; }
+.admin__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.btn--auto { width: auto; }
+.btn--danger { border-color: var(--danger); color: var(--danger); }
+.btn--danger:hover { background: rgba(239, 107, 107, .12); }
+
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.stat { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.stat__num { font-size: 1.8rem; font-weight: 900; color: var(--accent); }
+
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.panel__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; flex-wrap: wrap; }
+.input--sm { min-height: 40px; width: 240px; }
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.table th { text-align: left; color: var(--text-muted); font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.table td { padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table tr:hover td { background: rgba(255, 255, 255, .02); }
+.prod-cell { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+.prod-cell span:first-child { width: 36px; height: 36px; border-radius: 8px; background: #fff; display: grid; place-items: center; font-size: 1.2rem; }
+.status { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: .74rem; font-weight: 800; }
+.status--ok { background: rgba(76, 195, 138, .15); color: var(--success); }
+.status--off { background: rgba(239, 107, 107, .15); color: var(--danger); }
+.status--low { background: rgba(242, 193, 78, .15); color: var(--warning); }
+.btn-sm { min-height: 36px; padding: 6px 14px; border-radius: var(--radius-sm); border: 1.5px solid var(--accent); color: var(--accent); background: transparent; font-weight: 700; text-decoration: none; font-size: .82rem; display: inline-flex; align-items: center; }
+.btn-sm:hover { background: rgba(232, 135, 90, .12); }
+select.input { appearance: auto; }
+
+.mesas-admin { display: grid; grid-template-columns: repeat(8, 1fr); gap: 10px; margin-top: 12px; }
+.mesa-admin { border: 2px solid var(--border); border-radius: var(--radius-sm); padding: 12px 6px; text-align: center; font-weight: 700; font-size: .85rem; }
+.mesa-admin.ocupada { border-color: var(--danger); border-style: dashed; color: var(--danger); }
+
+.editor { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; align-items: start; }
+.form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.preview { position: sticky; top: 20px; }
+.preview__phone { margin-top: 14px; max-width: 220px; margin-inline: auto; background: var(--bg); padding: 18px; border-radius: 26px; border: 1px solid var(--border); }
+
+@media (max-width: 900px) {
+  .admin { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; align-items: center; }
+  .sidebar ul { display: flex; flex-wrap: wrap; }
+  .sidebar__role { display: none; }
+  .admin__main { padding: 20px 16px; }
+  .stats { grid-template-columns: 1fr; }
+  .editor { grid-template-columns: 1fr; }
+  .mesas-admin { grid-template-columns: repeat(4, 1fr); }
+}
